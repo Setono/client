@@ -12,6 +12,7 @@ The dev tooling is the inlined `setono/code-quality-pack` (the individual packag
 
 - `composer analyse` (`ca`) — PHPStan at `level: max` (config in `phpstan.dist.neon`)
 - `composer check-style` — ECS dry run; `composer fix-style` (`cf`) auto-fixes
+- `vendor/bin/rector --dry-run` — Rector dry run; CI's "Coding Standards" job runs it after ECS, so a clean ECS run alone doesn't mean that job passes. `composer rector` applies the changes
 - `composer phpunit` (`phpunit`) — run the test suite
 - `vendor/bin/composer-dependency-analyser` — verify declared vs. used dependencies (config in `composer-dependency-analyser.php`)
 - `vendor/bin/infection` (`infection`) — mutation testing (thresholds: minMsi 90.48, minCoveredMsi 93.83)

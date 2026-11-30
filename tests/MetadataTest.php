@@ -780,8 +780,10 @@ final class MetadataTest extends TestCase
         StaticClock::setTime(1_000);
 
         // What setono/client 1.2.0's serialize() returned for new Metadata(['foo' => 'bar', 'expiring' => 'value',
-        // '__expires' => ['expiring' => 1_060]]) after set('baz', 'qux'), as var_export() prints it
-        $serialized = 'O:22:"Setono\\Client\\Metadata":3:{s:28:"' . "\0" . 'Setono\\Client\\Metadata' . "\0" . 'data";a:3:{s:3:"foo";s:3:"bar";s:8:"expiring";s:5:"value";s:3:"baz";s:3:"qux";}s:31:"' . "\0" . 'Setono\\Client\\Metadata' . "\0" . 'expires";a:1:{s:8:"expiring";i:1060;}s:31:"' . "\0" . 'Setono\\Client\\Metadata' . "\0" . 'changed";b:1;}';
+        // '__expires' => ['expiring' => 1_060]]) after set('baz', 'qux'). \0 is the NUL byte around a private property's class
+        $serialized = <<<SERIALIZED
+            O:22:"Setono\\Client\\Metadata":3:{s:28:"\0Setono\\Client\\Metadata\0data";a:3:{s:3:"foo";s:3:"bar";s:8:"expiring";s:5:"value";s:3:"baz";s:3:"qux";}s:31:"\0Setono\\Client\\Metadata\0expires";a:1:{s:8:"expiring";i:1060;}s:31:"\0Setono\\Client\\Metadata\0changed";b:1;}
+            SERIALIZED;
 
         $metadata = unserialize($serialized);
 
